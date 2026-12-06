@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0B0B0D" />
+  <meta
+    name="description"
+    content="Select your Bengaluru salon destination — Play Salon (Indiranagar) or TONI&GUY essensuals (Jayanagar) — to open directions and location details."
+  />
+  <title>Select Your Salon Destination | Bengaluru</title>
+
+  <!-- Preconnect & Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Preload local brand logos for instant NFC/QR render -->
+  <link rel="preload" as="image" href="./assets/Play%20Salon%20Gold%20and%20Black%20Logo.png" />
+  <link rel="preload" as="image" href="./assets/11_11_2021,%2B2_00_17%2BPM.webp" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Subtle ambient editorial lighting -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-orb ambient-orb--top"></div>
+    <div class="ambient-orb ambient-orb--bottom"></div>
+  </div>
+
+  <main class="page-shell">
+    <!-- Minimalist Editorial Header -->
+    <header class="hero-header reveal" style="--delay: 0ms;">
+      <div class="eyebrow">
+        <span class="eyebrow-line" aria-hidden="true"></span>
+        <span>Bengaluru</span>
+        <span class="eyebrow-line" aria-hidden="true"></span>
+      </div>
+      <h1 class="hero-title">Select Your Salon Destination</h1>
+      <p class="hero-subtitle">
+        Choose a branch below to open directions and location details
+      </p>
+    </header>
+
+    <!-- Branch Selection Grid -->
+    <section class="branch-grid" aria-label="Salon Branches">
+      <!-- Card 1: Play Salon — Indiranagar -->
+      <article class="branch-card reveal" style="--delay: 110ms;" data-branch="play-indiranagar">
+        <div class="card-glow" aria-hidden="true"></div>
+
+        <div class="card-top">
+          <span class="branch-index">01</span>
+          <span class="neighborhood-chip">Indiranagar</span>
+        </div>
+
+        <div class="logo-stage logo-stage--play">
+          <img
+            src="./assets/Play%20Salon%20Gold%20and%20Black%20Logo.png"
+            alt="Play Salon logo"
+            class="brand-logo brand-logo--play"
+            width="1254"
+            height="1254"
+            decoding="async"
+          />
+        </div>
+
+        <div class="card-body">
+          <h2 class="branch-name">Play Salon</h2>
+          <div class="branch-tag">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <span>100 Feet Road, Indiranagar</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <a
+            href="https://maps.app.goo.gl/YJaVxAdoc9YioU6L7?g_st=iw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-button"
+            aria-label="Open Location for Play Salon, 100 Feet Road, Indiranagar in Google Maps"
+          >
+            <span>Open Location</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        </div>
+      </article>
+
+      <!-- Card 2: TONI&GUY essensuals — Jayanagar -->
+      <article class="branch-card reveal" style="--delay: 220ms;" data-branch="toni-jayanagar">
+        <div class="card-glow" aria-hidden="true"></div>
+
+        <div class="card-top">
+          <span class="branch-index">02</span>
+          <span class="neighborhood-chip">Jayanagar</span>
+        </div>
+
+        <div class="logo-stage logo-stage--toni">
+          <img
+            src="./assets/11_11_2021,%2B2_00_17%2BPM.webp"
+            alt="TONI&amp;GUY essensuals Hairdressing logo"
+            class="brand-logo brand-logo--toni"
+            width="500"
+            height="125"
+            decoding="async"
+          />
+        </div>
+
+        <div class="card-body">
+          <h2 class="branch-name">TONI&amp;GUY essensuals</h2>
+          <div class="branch-tag">
+            <svg class="pin-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z" />
+              <circle cx="12" cy="10" r="2.2" />
+            </svg>
+            <span>11th Main Road, Jayanagar 3rd Block</span>
+          </div>
+        </div>
+
+        <div class="card-footer">
+          <a
+            href="https://maps.app.goo.gl/eNoqUioLpkSYb4RQ7?g_st=iw"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="cta-button"
+            aria-label="Open Location for TONI&amp;GUY essensuals, 11th Main Road, Jayanagar 3rd Block in Google Maps"
+          >
+            <span>Open Location</span>
+            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7" />
+              <path d="M8 7h9v9" />
+            </svg>
+          </a>
+        </div>
+      </article>
+    </section>
+
+    <footer class="page-footer reveal" style="--delay: 320ms;">
+      <p>Tap a card to launch directions in Google Maps</p>
+    </footer>
+  </main>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

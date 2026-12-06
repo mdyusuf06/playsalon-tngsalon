@@ -1,0 +1,483 @@
+/* ==========================================================================
+   Luxury Editorial Branch Selector — Play Salon & TONI&GUY essensuals
+   Palette: Deep Matte Black (#0B0B0D) | Metallic Gold (#E7B246) | Crisp White (#FFFFFF)
+   ========================================================================== */
+
+:root {
+  --bg-base: #0B0B0D;
+  --bg-elevated: #141418;
+  --surface-glass: rgba(255, 255, 255, 0.035);
+  --surface-glass-hover: rgba(255, 255, 255, 0.058);
+
+  --gold: #E7B246;
+  --gold-light: #F4CC72;
+  --gold-deep: #C48F27;
+  --gold-glow: rgba(231, 178, 70, 0.22);
+  --gold-border: rgba(231, 178, 70, 0.48);
+
+  --white: #FFFFFF;
+  --text-primary: #FFFFFF;
+  --text-secondary: rgba(255, 255, 255, 0.72);
+  --text-muted: rgba(255, 255, 255, 0.48);
+
+  --border-subtle: rgba(255, 255, 255, 0.11);
+
+  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --radius-card: 24px;
+  --radius-pill: 999px;
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg-base);
+}
+
+body {
+  min-height: 100svh;
+  background-color: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ambient radial depth — pure CSS, zero asset overhead */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.55;
+}
+
+.ambient-orb--top {
+  width: min(72vw, 520px);
+  height: min(72vw, 520px);
+  top: -180px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(circle, rgba(231, 178, 70, 0.14) 0%, rgba(231, 178, 70, 0) 70%);
+}
+
+.ambient-orb--bottom {
+  width: min(80vw, 560px);
+  height: min(80vw, 560px);
+  bottom: -240px;
+  right: -120px;
+  background: radial-gradient(circle, rgba(231, 178, 70, 0.08) 0%, rgba(11, 11, 13, 0) 72%);
+}
+
+/* Main Shell */
+.page-shell {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: max(2rem, env(safe-area-inset-top)) 1.25rem max(2rem, env(safe-area-inset-bottom));
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2rem;
+}
+
+/* Header */
+.hero-header {
+  text-align: center;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.9rem;
+}
+
+.eyebrow-line {
+  display: inline-block;
+  width: 24px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold));
+}
+
+.eyebrow-line:last-child {
+  background: linear-gradient(90deg, var(--gold), transparent);
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.9rem, 5.4vw, 3rem);
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  color: var(--white);
+  margin-bottom: 0.75rem;
+}
+
+.hero-subtitle {
+  font-size: clamp(0.92rem, 2.4vw, 1.04rem);
+  font-weight: 400;
+  color: var(--text-secondary);
+  max-width: 44ch;
+  margin: 0 auto;
+}
+
+/* Branch Cards Grid — Mobile-First Stacked -> 2-Col Desktop */
+.branch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  width: 100%;
+}
+
+.branch-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding: 1.5rem;
+  border-radius: var(--radius-card);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.02) 100%);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 18px 40px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.42s var(--ease-luxury),
+    border-color 0.35s var(--ease-luxury),
+    background 0.35s var(--ease-luxury),
+    box-shadow 0.42s var(--ease-luxury);
+}
+
+/* Subtle interactive gold spotlight that tracks pointer */
+.card-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 30%),
+    rgba(231, 178, 70, 0.14),
+    transparent 65%
+  );
+  transition: opacity 0.4s ease;
+  pointer-events: none;
+}
+
+.branch-card:hover,
+.branch-card:focus-within {
+  transform: translateY(-6px);
+  border-color: var(--gold-border);
+  background: linear-gradient(165deg, rgba(255, 255, 255, 0.08) 0%, rgba(231, 178, 70, 0.035) 100%);
+  box-shadow:
+    0 26px 52px -14px rgba(0, 0, 0, 0.82),
+    0 0 30px -4px var(--gold-glow),
+    inset 0 1px 0 rgba(231, 178, 70, 0.28);
+}
+
+.branch-card:hover .card-glow,
+.branch-card:focus-within .card-glow {
+  opacity: 1;
+}
+
+.branch-card:active,
+.branch-card.is-pressed {
+  transform: translateY(-2px) scale(0.986);
+  transition-duration: 0.14s;
+}
+
+/* Card Top Row */
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.branch-index {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--gold);
+  letter-spacing: 0.04em;
+  opacity: 0.9;
+}
+
+.neighborhood-chip {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  padding: 0.34rem 0.78rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Logo Showcase Stage */
+.logo-stage {
+  height: 108px;
+  width: 100%;
+  border-radius: 18px;
+  background: var(--white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.9rem 1.4rem;
+  overflow: hidden;
+  border: 1px solid rgba(231, 178, 70, 0.25);
+  box-shadow:
+    0 8px 24px rgba(0, 0, 0, 0.32),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.42s var(--ease-luxury), border-color 0.35s ease;
+}
+
+.branch-card:hover .logo-stage {
+  transform: scale(1.018);
+  border-color: rgba(231, 178, 70, 0.55);
+}
+
+/* Crisp pill treatment for TONI&GUY essensuals */
+.logo-stage--toni {
+  border-radius: var(--radius-pill);
+  padding: 0.95rem 1.75rem;
+}
+
+.brand-logo {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Play Salon square canvas has top/bottom padding; scale gently and blend white seamlessly */
+.brand-logo--play {
+  height: 132px;
+  width: auto;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  filter: contrast(1.03) brightness(1.01);
+}
+
+/* TONI&GUY wordmark: crisp high-contrast black inside white pill */
+.brand-logo--toni {
+  max-height: 62px;
+  width: auto;
+  object-fit: contain;
+  filter: contrast(1.06);
+}
+
+/* Card Body */
+.card-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.7rem;
+}
+
+.branch-name {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(1.38rem, 3.2vw, 1.65rem);
+  line-height: 1.2;
+  color: var(--white);
+  letter-spacing: -0.01em;
+}
+
+.branch-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.48rem 0.85rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  line-height: 1.35;
+}
+
+.pin-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  color: var(--gold);
+}
+
+/* Card Footer & Primary Gold CTA */
+.card-footer {
+  margin-top: 0.25rem;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: 100%;
+  min-height: 50px;
+  padding: 0.88rem 1.35rem;
+  border-radius: 14px;
+  background: linear-gradient(135deg, var(--gold-light) 0%, var(--gold) 52%, var(--gold-deep) 100%);
+  color: #0B0B0D;
+  font-family: var(--font-sans);
+  font-size: 0.94rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  box-shadow:
+    0 10px 24px -8px rgba(231, 178, 70, 0.45),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  transition:
+    transform 0.28s var(--ease-luxury),
+    filter 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+/* Stretched link makes the entire card natively clickable & accessible */
+.cta-button::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: var(--radius-card);
+}
+
+.cta-button:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 3px;
+}
+
+.branch-card:hover .cta-button {
+  filter: brightness(1.06);
+  box-shadow:
+    0 14px 28px -6px rgba(231, 178, 70, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.arrow-icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-luxury);
+}
+
+.branch-card:hover .arrow-icon {
+  transform: translate(3px, -3px);
+}
+
+/* Footer */
+.page-footer {
+  text-align: center;
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+}
+
+/* Staggered Entrance Animation */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  animation: fadeSlideUp 0.75s var(--ease-luxury) forwards;
+  animation-delay: var(--delay, 0ms);
+}
+
+@keyframes fadeSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tablet & Desktop 2-Column Layout */
+@media (min-width: 768px) {
+  .page-shell {
+    padding: 3rem 2rem;
+    gap: 2.75rem;
+  }
+
+  .branch-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.75rem;
+  }
+
+  .branch-card {
+    padding: 2rem;
+    gap: 1.65rem;
+  }
+
+  .logo-stage {
+    height: 118px;
+  }
+
+  .brand-logo--play {
+    height: 146px;
+  }
+
+  .brand-logo--toni {
+    max-height: 66px;
+  }
+}
+
+/* Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+
+  .branch-card,
+  .logo-stage,
+  .cta-button,
+  .arrow-icon,
+  .card-glow {
+    transition: none;
+  }
+}
